@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1f4d">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Тема и класс js ставим до отрисовки страницы, чтобы не было «вспышки». */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('shop-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <meta name="description" content="Оформление заказа: контакты, доставка и способ оплаты.">
+  <title>Оформление заказа — Mongolz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/mongolz.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/shop-core.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/services-ui.js" defer></script>
+  <script src="js/extras.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden">Тёмная тема</span>
+      </button>
+
+      <a class="icon-button fav-link" id="fav-link" href="favorites.html" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.6 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3.1 1.6-2 3.2-3.1 5.2-3.1 3.2 0 5.3 3.2 4.1 6.4-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>
+        <span class="fav-link__text">Избранное</span>
+        <span class="fav-link__count" id="fav-count" hidden>0</span>
+      </a>
+
+      <a class="icon-button account-link" id="account-link" href="login.html" aria-label="Войти в аккаунт">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span class="account-link__text">Войти</span>
+      </a>
+
+      <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <form class="site-search" role="search" action="catalog.html" method="get">
+        <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+        <div class="site-search__field">
+          <input class="site-search__input" id="site-search-input" name="q" type="search" placeholder="Поиск по сайту" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <button class="site-search__submit" type="submit" aria-label="Найти">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <ul class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
+        <p class="visually-hidden" id="search-status" role="status"></p>
+      </form>
+
+      <label class="visually-hidden" for="country-select">Страна доставки</label>
+      <select class="country-select" id="country-select" name="country">
+          <option value="RU">Россия</option>
+          <option value="BY">Беларусь</option>
+          <option value="KZ">Казахстан</option>
+          <option value="AM">Армения</option>
+          <option value="MN">Монголия</option>
+      </select>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="services.html">Сервисы</a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a class="breadcrumbs__link" href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <a class="breadcrumbs__link" href="cart.html">Корзина</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumbs__current" aria-current="page">Оформление заказа</span>
+        </nav>
+
+    <div class="section">
+      <h1 class="section__title">Оформление заказа</h1>
+    </div>
+
+    <div class="checkout" id="checkout" hidden>
+      <form class="checkout__form" id="checkout-form" action="#" method="post" novalidate>
+        <div class="error-summary" id="checkout-error" role="alert" tabindex="-1" hidden></div>
+
+        <section class="account-card checkout__step" aria-labelledby="co-contact-title">
+          <h2 class="account-card__title" id="co-contact-title"><span class="step-num" aria-hidden="true">1</span> Контактные данные</h2>
+          <div class="checkout__grid">
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-name" name="name" type="text" autocomplete="name" aria-describedby="co-name-error" required>
+            
+            <p class="order-form__error" id="co-name-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-email">E-mail для чека <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-email" name="email" type="email" autocomplete="email" aria-describedby="co-email-error" required>
+            
+            <p class="order-form__error" id="co-email-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="co-phone-error co-phone-hint" required>
+            <small class="order-form__hint" id="co-phone-hint">Формат: +7 (900) 000-00-00</small>
+            <p class="order-form__error" id="co-phone-error" hidden></p>
+          </div>
+          </div>
+        </section>
+
+        <section class="account-card checkout__step" aria-labelledby="co-delivery-title">
+          <h2 class="account-card__title" id="co-delivery-title"><span class="step-num" aria-hidden="true">2</span> Доставка</h2>
+          <fieldset class="choice-group" id="co-delivery-group">
+            <legend class="visually-hidden">Способ доставки</legend>
+          </fieldset>
+          <div id="co-address" hidden>
+            <div class="checkout__grid">
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-city">Город <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-city" name="city" type="text" autocomplete="address-level2" aria-describedby="co-city-error" required>
+            
+            <p class="order-form__error" id="co-city-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-street">Улица, дом, квартира <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-street" name="street" type="text" autocomplete="street-address" aria-describedby="co-street-error" required>
+            
+            <p class="order-form__error" id="co-street-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-zip">Индекс</label>
+            <input class="order-form__input" id="co-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" aria-describedby="co-zip-error">
+            
+            <p class="order-form__error" id="co-zip-error" hidden></p>
+          </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="account-card checkout__step" aria-labelledby="co-pay-title">
+          <h2 class="account-card__title" id="co-pay-title"><span class="step-num" aria-hidden="true">3</span> Способ оплаты</h2>
+          <fieldset class="choice-group" id="co-pay-group">
+            <legend class="visually-hidden">Способ оплаты</legend>
+          </fieldset>
+
+          <div class="pay-panel" id="pay-card" hidden>
+            <div class="checkout__grid">
+              <div class="order-form__field pay-panel__wide">
+                <label class="order-form__label" for="co-card">Номер карты <span class="order-form__required" aria-hidden="true">*</span></label>
+                <div class="card-field">
+                  <input class="order-form__input" id="co-card" name="cc-number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="co-card-error co-card-hint">
+                  <span class="card-field__brand" id="co-card-brand" aria-live="polite"></span>
+                </div>
+                <small class="order-form__hint" id="co-card-hint">Демо-режим. Карта 4242 4242 4242 4242 — оплата пройдёт, 4000 0000 0000 0002 — банк откажет. Реальные данные карты вводить не нужно: они не сохраняются и никуда не отправляются.</small>
+                <p class="order-form__error" id="co-card-error" hidden></p>
+              </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-card-name">Владелец (латиницей) <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-card-name" name="cc-name" type="text" autocomplete="cc-name" placeholder="IVAN PETROV" aria-describedby="co-card-name-error" required>
+            
+            <p class="order-form__error" id="co-card-name-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-card-exp">Срок действия <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-card-exp" name="cc-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ" maxlength="5" aria-describedby="co-card-exp-error" required>
+            
+            <p class="order-form__error" id="co-card-exp-error" hidden></p>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="co-card-cvc">CVC / CVV <span class="order-form__required" aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="co-card-cvc" name="cc-csc" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="3" aria-describedby="co-card-cvc-error" required>
+            
+            <p class="order-form__error" id="co-card-cvc-error" hidden></p>
+          </div>
+            </div>
+          </div>
+          <p class="pay-panel pay-panel--text" id="pay-qr" hidden>После нажатия на кнопку покажем QR-код: отсканируйте его в приложении банка и подтвердите платёж.</p>
+          <p class="pay-panel pay-panel--text" id="pay-cash" hidden>Оплата при получении: наличными или картой курьеру (в офисе — на кассе). Заказ подтвердит менеджер.</p>
+        </section>
+
+        <section class="account-card checkout__step" aria-labelledby="co-bonus-title" id="co-bonus-box" hidden>
+          <h2 class="account-card__title" id="co-bonus-title"><span class="step-num" aria-hidden="true">4</span> Бонусы</h2>
+          <label class="choice choice--inline" for="co-points">
+            <input type="checkbox" id="co-points">
+            <span id="co-points-label">Списать бонусы</span>
+          </label>
+        </section>
+
+        <div class="order-form__field">
+          <label class="order-form__checkbox" for="co-agree">
+            <input class="order-form__input" id="co-agree" name="agree" type="checkbox" aria-describedby="co-agree-error" required>
+            <span>Согласен(на) на обработку персональных данных и условия доставки и возврата</span>
+          </label>
+          <p class="order-form__error" id="co-agree-error" hidden></p>
+        </div>
+        <button class="button button--primary checkout__submit" id="co-submit" type="submit">Подтвердить заказ</button>
+      </form>
+
+      <aside class="cart-summary checkout__summary" aria-labelledby="co-summary-title">
+        <h2 class="cart-summary__title" id="co-summary-title">Ваш заказ</h2>
+        <ul class="mini-lines" id="co-items"></ul>
+        <dl class="cart-summary__lines" id="co-lines" aria-live="polite"></dl>
+        <p class="cart-summary__total"><span>Итого к оплате</span> <strong id="co-total">0</strong></p>
+        <p class="cart-summary__bonus" id="co-earn"></p>
+        <p class="cart-summary__note"><a href="cart.html">Изменить состав заказа</a></p>
+      </aside>
+    </div>
+
+    <p class="cart-empty" id="checkout-empty" hidden>
+      Корзина пуста — оформлять нечего. <a href="catalog.html">Перейти в каталог</a>
+    </p>
+
+    <dialog class="order-dialog pay-dialog" id="pay-dialog" aria-labelledby="pay-dialog-title">
+      <div class="order-dialog__content">
+        <div class="order-dialog__header">
+          <h2 class="order-dialog__title" id="pay-dialog-title">Оплата по QR-коду</h2>
+          <button class="order-dialog__close" type="button" id="pay-dialog-close" aria-label="Закрыть окно оплаты">&times;</button>
+        </div>
+        <p class="order-dialog__text">К оплате: <strong id="pay-dialog-amount"></strong>. Откройте приложение банка и отсканируйте код. Время на оплату: <strong id="pay-dialog-timer">10:00</strong>.</p>
+        <div class="qr" id="pay-qr-box" role="img" aria-label="Демонстрационный QR-код для оплаты"></div>
+        <p class="auth-note">Это демо: код нарисован для примера и не сканируется. Нажмите «Я оплатил(а)», чтобы завершить покупку.</p>
+        <div class="order-form__actions">
+          <button class="button button--primary" type="button" id="pay-dialog-ok">Я оплатил(а)</button>
+          <button class="button button--secondary" type="button" id="pay-dialog-cancel">Отменить</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <section class="footer-brand" aria-labelledby="footer-about">
+          <a class="footer-brand__logo" href="index.html" id="footer-about"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+          <p class="footer-brand__text">Дээлы, гутулы, украшения из серебра, музыкальные инструменты и сувениры ручной работы из Монголии. С вами с 2014 года.</p>
+          <p class="footer-badge"><span class="footer-badge__dot" aria-hidden="true"></span>Доставка в 5 стран</p>
+        </section>
+
+        <nav aria-labelledby="footer-nav">
+          <h2 class="site-footer__title" id="footer-nav">Навигация</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-buyers">
+          <h2 class="site-footer__title" id="footer-buyers">Покупателям</h2>
+          <ul class="site-footer__list">
+            <li><a href="favorites.html">Избранное</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+            <li><a href="contacts.html#faq">Вопросы и ответы</a></li>
+            <li><a href="contacts.html#route">Как нас найти</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Мы на связи</h2>
+          <ul class="footer-contact">
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Москва, ул. Новослободская, д. 18</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Ежедневно 9:00–21:00</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:hello@mongolz.ru">hello@mongolz.ru</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__text">&copy; 2014–2026 Mongolz. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="button button--primary back-to-top" id="back-to-top" type="button" aria-label="Вверх, к началу страницы">Вверх</button>
+
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></svg>
+    <span>Чат</span>
+    <span class="chat-toggle__dot" aria-hidden="true"></span>
+  </button>
+
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title" id="chat-title">Онлайн-чат</h2>
+        <p class="chat__status">Автоответчик · на связи</p>
+      </div>
+      <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="chat__log" id="chat-log" role="log" aria-live="polite" aria-label="Переписка"></div>
+    <div class="chat__quick">
+      <button class="chat__chip" type="button" data-chat-quick="доставка">Доставка</button>
+      <button class="chat__chip" type="button" data-chat-quick="оплата">Оплата</button>
+      <button class="chat__chip" type="button" data-chat-quick="возврат">Возврат</button>
+      <button class="chat__chip" type="button" data-chat-quick="оператор">Связаться с человеком</button>
+    </div>
+    <form class="chat__form" id="chat-form" action="#" method="post">
+      <label class="visually-hidden" for="chat-input">Ваше сообщение</label>
+      <input class="chat__input" id="chat-input" name="message" type="text" placeholder="Напишите вопрос…" autocomplete="off">
+      <button class="button button--primary" type="submit">Отправить</button>
+    </form>
+  </section>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1f4d">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Тема и класс js ставим до отрисовки страницы, чтобы не было «вспышки». */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('shop-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <meta name="description" content="Админ-панель: продажи, заказы и склад.">
+  <title>Админ-панель — Mongolz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/mongolz.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/shop-core.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/admin-catalog.js" defer></script>
+  <script src="js/services-ui.js" defer></script>
+  <script src="js/extras.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden">Тёмная тема</span>
+      </button>
+
+      <a class="icon-button fav-link" id="fav-link" href="favorites.html" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.6 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3.1 1.6-2 3.2-3.1 5.2-3.1 3.2 0 5.3 3.2 4.1 6.4-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>
+        <span class="fav-link__text">Избранное</span>
+        <span class="fav-link__count" id="fav-count" hidden>0</span>
+      </a>
+
+      <a class="icon-button account-link" id="account-link" href="login.html" aria-label="Войти в аккаунт">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span class="account-link__text">Войти</span>
+      </a>
+
+      <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <form class="site-search" role="search" action="catalog.html" method="get">
+        <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+        <div class="site-search__field">
+          <input class="site-search__input" id="site-search-input" name="q" type="search" placeholder="Поиск по сайту" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <button class="site-search__submit" type="submit" aria-label="Найти">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <ul class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
+        <p class="visually-hidden" id="search-status" role="status"></p>
+      </form>
+
+      <label class="visually-hidden" for="country-select">Страна доставки</label>
+      <select class="country-select" id="country-select" name="country">
+          <option value="RU">Россия</option>
+          <option value="BY">Беларусь</option>
+          <option value="KZ">Казахстан</option>
+          <option value="AM">Армения</option>
+          <option value="MN">Монголия</option>
+      </select>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="services.html">Сервисы</a>
+          </li>
+
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a class="breadcrumbs__link" href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumbs__current" aria-current="page">Админ-панель</span>
+        </nav>
+
+    <div class="admin" id="admin" hidden>
+      <div class="section">
+        <h1 class="section__title">Админ-панель</h1>
+        <p class="section__lead">Продажи, заказы и склад магазина. Данные хранятся в браузере (учебная имитация backend).</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Разделы админ-панели" id="admin-tabs">
+        <button class="tabs__tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Обзор</button>
+        <button class="tabs__tab" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="false" tabindex="-1" data-tab="orders">Заказы</button>
+        <button class="tabs__tab" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" tabindex="-1" data-tab="stock">Склад</button>
+        <button class="tabs__tab" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">Товары</button>
+        <button class="tabs__tab" role="tab" id="tab-promos" aria-controls="panel-promos" aria-selected="false" tabindex="-1" data-tab="promos">Промокоды</button>
+        <button class="tabs__tab" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1" data-tab="tools">Инструменты</button>
+      </div>
+
+      <section class="tabs__panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+        <ul class="kpi" id="kpi"></ul>
+        <div class="charts">
+          <figure class="chart" aria-labelledby="chart-days-title">
+            <figcaption class="chart__title" id="chart-days-title">Выручка за 14 дней</figcaption>
+            <div id="chart-days"></div>
+          </figure>
+          <figure class="chart" aria-labelledby="chart-cats-title">
+            <figcaption class="chart__title" id="chart-cats-title">Продажи по категориям</figcaption>
+            <div id="chart-cats"></div>
+          </figure>
+        </div>
+        <h2 class="account-card__title">Топ товаров</h2>
+        <div class="table-scroll" role="region" aria-label="Таблица популярных товаров" tabindex="0">
+          <table class="data-table" id="top-table"></table>
+        </div>
+      </section>
+
+      <section class="tabs__panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0" hidden>
+        <div class="admin-toolbar">
+          <div class="order-form__field">
+            <label class="order-form__label" for="orders-filter">Статус</label>
+            <select class="order-form__select" id="orders-filter">
+              <option value="">Все заказы</option>
+              <option value="active">В работе</option>
+              <option value="delivered">Доставленные</option>
+              <option value="cancelled">Отменённые</option>
+            </select>
+          </div>
+          <div class="order-form__field">
+            <label class="order-form__label" for="orders-search">Поиск</label>
+            <input class="order-form__input" id="orders-search" type="search" placeholder="Номер, имя или e-mail">
+          </div>
+          <button class="button button--secondary" type="button" id="orders-csv">Скачать CSV</button>
+        </div>
+        <p class="auth-note" id="orders-count" role="status"></p>
+        <div class="table-scroll" role="region" aria-label="Таблица заказов" tabindex="0">
+          <table class="data-table" id="orders-table"></table>
+        </div>
+      </section>
+
+      <section class="tabs__panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0" hidden>
+        <p class="auth-note">Остаток уменьшается при оформлении заказа и возвращается при его отмене. Меньше 4 штук — «заканчивается».</p>
+        <div class="table-scroll" role="region" aria-label="Таблица остатков" tabindex="0">
+          <table class="data-table" id="stock-table"></table>
+        </div>
+      </section>
+
+      <section class="tabs__panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" tabindex="0" hidden>
+        <p class="auth-note">Добавляйте новые товары, меняйте цену, описание и фото, удаляйте ненужные. Изменения сразу видны в каталоге и на странице товара.</p>
+        <div class="adm-bar">
+          <button class="button button--primary" type="button" id="prod-add">Добавить товар</button>
+          <button class="button button--secondary" type="button" id="prod-reset">Вернуть каталог по умолчанию</button>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Таблица товаров" tabindex="0">
+          <table class="data-table" id="prod-table"></table>
+        </div>
+      </section>
+
+      <section class="tabs__panel" id="panel-promos" role="tabpanel" aria-labelledby="tab-promos" tabindex="0" hidden>
+        <p class="auth-note">Создайте свой промокод: процент, срок действия и лимит применений. Покупатель вводит его в корзине.</p>
+        <form class="adm-form adm-form--promo" id="promo-form" novalidate>
+          <div class="order-form__field"><label class="order-form__label" for="pr-code">Код (латиница и цифры)</label>
+            <input class="order-form__input" id="pr-code" name="code" type="text" maxlength="16" autocomplete="off"><p class="order-form__error" id="pr-code-error" hidden></p></div>
+          <div class="order-form__field"><label class="order-form__label" for="pr-percent">Скидка, % (1–15)</label>
+            <input class="order-form__input" id="pr-percent" name="percent" type="number" min="1" max="15"><p class="order-form__error" id="pr-percent-error" hidden></p></div>
+          <div class="order-form__field"><label class="order-form__label" for="pr-expires">Действует до (необязательно)</label>
+            <input class="order-form__input" id="pr-expires" name="expires" type="date"><p class="order-form__error" id="pr-expires-error" hidden></p></div>
+          <div class="order-form__field"><label class="order-form__label" for="pr-limit">Лимит применений (0 — без лимита)</label>
+            <input class="order-form__input" id="pr-limit" name="limit" type="number" min="0" value="0"><p class="order-form__error" id="pr-limit-error" hidden></p></div>
+          <button class="button button--primary" type="submit">Создать промокод</button>
+        </form>
+        <p class="auth-note" id="promo-status" role="status"></p>
+        <div class="table-scroll" role="region" aria-label="Таблица промокодов" tabindex="0">
+          <table class="data-table" id="promo-table"></table>
+        </div>
+      </section>
+
+      <dialog class="adm-dialog" id="prod-dialog" aria-labelledby="prod-dialog-title">
+        <form id="prod-form" novalidate>
+          <h2 class="account-card__title" id="prod-dialog-title">Товар</h2>
+          <input type="hidden" name="id">
+          <div class="adm-grid">
+            <div class="order-form__field"><label class="order-form__label" for="pf-name">Полное название</label>
+              <input class="order-form__input" id="pf-name" name="name" type="text" maxlength="120"><p class="order-form__error" id="pf-name-error" hidden></p></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-label">Короткое название</label>
+              <input class="order-form__input" id="pf-label" name="label" type="text" maxlength="40"><p class="order-form__error" id="pf-label-error" hidden></p></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-cat">Категория</label>
+              <select class="order-form__select" id="pf-cat" name="cat"></select></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-tag">Метка</label>
+              <select class="order-form__select" id="pf-tag" name="tag"><option value="">Без метки</option><option value="hit">Хит</option><option value="new">Новинка</option><option value="out">Нет в наличии</option></select></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-price">Цена, руб.</label>
+              <input class="order-form__input" id="pf-price" name="price" type="number" min="1" step="1"><p class="order-form__error" id="pf-price-error" hidden></p></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-old">Старая цена (для скидки)</label>
+              <input class="order-form__input" id="pf-old" name="old" type="number" min="0" step="1"><p class="order-form__error" id="pf-old-error" hidden></p></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-stock">Остаток, шт.</label>
+              <input class="order-form__input" id="pf-stock" name="stock" type="number" min="0" step="1"><p class="order-form__error" id="pf-stock-error" hidden></p></div>
+            <div class="order-form__field"><label class="order-form__label" for="pf-material">Материал</label>
+              <input class="order-form__input" id="pf-material" name="material" type="text" maxlength="60"></div>
+          </div>
+          <div class="order-form__field"><label class="order-form__label" for="pf-short">Краткое описание</label>
+            <textarea class="order-form__input" id="pf-short" name="short" rows="2" maxlength="200"></textarea><p class="order-form__error" id="pf-short-error" hidden></p></div>
+          <div class="order-form__field"><label class="order-form__label" for="pf-long">Подробное описание</label>
+            <textarea class="order-form__input" id="pf-long" name="long" rows="3" maxlength="800"></textarea></div>
+          <div class="order-form__field"><label class="order-form__label" for="pf-photo">Фото (JPG, PNG или WebP до 5 МБ)</label>
+            <input class="order-form__input" id="pf-photo" name="photo" type="file" accept="image/*"><p class="order-form__error" id="pf-photo-error" hidden></p>
+            <img class="adm-preview" id="pf-preview" alt="Предпросмотр фото" width="120" height="120" hidden></div>
+          <div class="adm-bar">
+            <button class="button button--primary" type="submit">Сохранить</button>
+            <button class="button button--secondary" type="button" id="prod-cancel">Отмена</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="adm-dialog" id="prod-confirm" aria-labelledby="prod-confirm-title">
+        <h2 class="account-card__title" id="prod-confirm-title">Удалить товар?</h2>
+        <p id="prod-confirm-text"></p>
+        <div class="adm-bar">
+          <button class="button button--danger" type="button" id="prod-confirm-yes">Удалить</button>
+          <button class="button button--secondary" type="button" id="prod-confirm-no">Отмена</button>
+        </div>
+      </dialog>
+
+      <section class="tabs__panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
+        <div class="tools">
+          <div class="account-card">
+            <h2 class="account-card__title">Скорость статусов заказа</h2>
+            <p class="auth-note">Демо — статусы меняются за минуты (удобно показывать преподавателю). Реальная — за часы и дни.</p>
+            <fieldset class="choice-group">
+              <legend class="visually-hidden">Скорость статусов</legend>
+              <label class="choice"><input type="radio" name="speed" value="demo"><span>Демо: заказ доставляется за ~4–5 минут</span></label>
+              <label class="choice"><input type="radio" name="speed" value="real"><span>Реальная: сборка 2 часа, доставка до 4 дней</span></label>
+            </fieldset>
+          </div>
+          <div class="account-card">
+            <h2 class="account-card__title">Демо-данные</h2>
+            <p class="auth-note">Создаёт 30 заказов за последние 14 дней, чтобы заполнить графики. Помечаются как демо и не меняют склад и бонусы.</p>
+            <div class="order-actions">
+              <button class="button button--primary" type="button" id="demo-generate">Создать демо-заказы</button>
+              <button class="button button--danger" type="button" id="demo-clear">Удалить демо-заказы</button>
+            </div>
+            <p class="auth-note" id="demo-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="cart-empty" id="admin-denied" hidden></p>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <section class="footer-brand" aria-labelledby="footer-about">
+          <a class="footer-brand__logo" href="index.html" id="footer-about"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+          <p class="footer-brand__text">Дээлы, гутулы, украшения из серебра, музыкальные инструменты и сувениры ручной работы из Монголии. С вами с 2014 года.</p>
+          <p class="footer-badge"><span class="footer-badge__dot" aria-hidden="true"></span>Доставка в 5 стран</p>
+        </section>
+
+        <nav aria-labelledby="footer-nav">
+          <h2 class="site-footer__title" id="footer-nav">Навигация</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-buyers">
+          <h2 class="site-footer__title" id="footer-buyers">Покупателям</h2>
+          <ul class="site-footer__list">
+            <li><a href="favorites.html">Избранное</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+            <li><a href="contacts.html#faq">Вопросы и ответы</a></li>
+            <li><a href="contacts.html#route">Как нас найти</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Мы на связи</h2>
+          <ul class="footer-contact">
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Москва, ул. Новослободская, д. 18</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Ежедневно 9:00–21:00</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:hello@mongolz.ru">hello@mongolz.ru</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__text">&copy; 2014–2026 Mongolz. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="button button--primary back-to-top" id="back-to-top" type="button" aria-label="Вверх, к началу страницы">Вверх</button>
+
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></svg>
+    <span>Чат</span>
+    <span class="chat-toggle__dot" aria-hidden="true"></span>
+  </button>
+
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title" id="chat-title">Онлайн-чат</h2>
+        <p class="chat__status">Автоответчик · на связи</p>
+      </div>
+      <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="chat__log" id="chat-log" role="log" aria-live="polite" aria-label="Переписка"></div>
+    <div class="chat__quick">
+      <button class="chat__chip" type="button" data-chat-quick="доставка">Доставка</button>
+      <button class="chat__chip" type="button" data-chat-quick="оплата">Оплата</button>
+      <button class="chat__chip" type="button" data-chat-quick="возврат">Возврат</button>
+      <button class="chat__chip" type="button" data-chat-quick="оператор">Связаться с человеком</button>
+    </div>
+    <form class="chat__form" id="chat-form" action="#" method="post">
+      <label class="visually-hidden" for="chat-input">Ваше сообщение</label>
+      <input class="chat__input" id="chat-input" name="message" type="text" placeholder="Напишите вопрос…" autocomplete="off">
+      <button class="button button--primary" type="submit">Отправить</button>
+    </form>
+  </section>
+</body>
+</html>

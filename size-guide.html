@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1f4d">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('shop-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <meta name="description" content="Подберите размер дээла, обуви и головного убора по меркам: таблицы соответствий и рекомендации для изделий Mongolz.">
+  <title>Гид по размерам — Mongolz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/mongolz.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/shop-core.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/services-ui.js" defer></script>
+  <script src="js/extras.js" defer></script>
+  <script src="js/size-guide.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden">Тёмная тема</span>
+      </button>
+
+      <a class="icon-button fav-link" id="fav-link" href="favorites.html" aria-label="Избранное">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.6 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3.1 1.6-2 3.2-3.1 5.2-3.1 3.2 0 5.3 3.2 4.1 6.4-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>
+        <span class="fav-link__text">Избранное</span>
+        <span class="fav-link__count" id="fav-count" hidden>0</span>
+      </a>
+
+      <a class="icon-button account-link" id="account-link" href="login.html" aria-label="Войти в аккаунт">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span class="account-link__text">Войти</span>
+      </a>
+
+      <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <form class="site-search" role="search" action="catalog.html" method="get">
+        <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+        <div class="site-search__field">
+          <input class="site-search__input" id="site-search-input" name="q" type="search" placeholder="Поиск по сайту" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <button class="site-search__submit" type="submit" aria-label="Найти">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <ul class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
+        <p class="visually-hidden" id="search-status" role="status"></p>
+      </form>
+
+      <label class="visually-hidden" for="country-select">Страна доставки</label>
+      <select class="country-select" id="country-select" name="country">
+          <option value="RU">Россия</option>
+          <option value="BY">Беларусь</option>
+          <option value="KZ">Казахстан</option>
+          <option value="AM">Армения</option>
+          <option value="MN">Монголия</option>
+      </select>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="services.html">Сервисы</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="svc-page">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <a class="breadcrumbs__link" href="services.html">Сервисы</a>
+        <span class="breadcrumbs__current" aria-current="page">Гид по размерам</span>
+      </nav>
+
+      <section class="svc-hero" aria-labelledby="size-title">
+        <span class="svc-hero__eyebrow">Сантиметровая лента · 2 минуты</span>
+        <h1 class="svc-hero__title" id="size-title">Гид по размерам Mongolz</h1>
+        <p class="svc-hero__text">Измерьте себя по инструкции и получите рекомендуемый размер для дээла, гутулов или шапки-малгай. Мерки сохранятся в браузере, чтобы не вводить их заново.</p>
+      </section>
+
+      <section class="svc-panel" aria-labelledby="size-calc-title">
+        <h2 class="svc-panel__title" id="size-calc-title">Калькулятор размера</h2>
+        <p class="svc-panel__lead">Округляйте мерки до целого сантиметра. Если значение на границе — берите размер больше.</p>
+
+        <div class="sg-tabs" role="tablist" aria-label="Тип изделия">
+          <button class="sg-tab" type="button" role="tab" id="sg-tab-clothing" aria-controls="sg-panel-clothing" aria-selected="true">Дээл и одежда</button>
+          <button class="sg-tab" type="button" role="tab" id="sg-tab-shoes" aria-controls="sg-panel-shoes" aria-selected="false">Обувь</button>
+          <button class="sg-tab" type="button" role="tab" id="sg-tab-hat" aria-controls="sg-panel-hat" aria-selected="false">Головной убор</button>
+        </div>
+
+        <div class="sg-panel" id="sg-panel-clothing" role="tabpanel" aria-labelledby="sg-tab-clothing">
+          <form class="svc-form-grid" id="sg-clothing-form" novalidate>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-gender">Кому</label>
+              <select class="svc-select" id="sg-gender" name="gender">
+                <option value="woman">Женщине</option>
+                <option value="man">Мужчине</option>
+              </select>
+            </div>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-height">Рост, см</label>
+              <input class="svc-input" id="sg-height" name="height" type="number" min="120" max="220" inputmode="numeric" placeholder="Например, 168">
+            </div>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-chest">Обхват груди, см</label>
+              <input class="svc-input" id="sg-chest" name="chest" type="number" min="60" max="160" inputmode="numeric" placeholder="Например, 92">
+            </div>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-waist">Обхват талии, см</label>
+              <input class="svc-input" id="sg-waist" name="waist" type="number" min="50" max="150" inputmode="numeric" placeholder="Например, 74">
+            </div>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-hips">Обхват бёдер, см</label>
+              <input class="svc-input" id="sg-hips" name="hips" type="number" min="60" max="170" inputmode="numeric" placeholder="Например, 98">
+            </div>
+            <div class="svc-field" style="justify-content:flex-end">
+              <span class="svc-hint">Мерки нужны для точного расчёта. Обхват груди — главный параметр.</span>
+            </div>
+            <div class="svc-actions svc-field--wide">
+              <button class="button button--primary" type="submit">Рассчитать размер</button>
+              <button class="button button--ghost" type="button" data-sg-reset>Сбросить</button>
+            </div>
+          </form>
+          <p class="svc-error" id="sg-clothing-error" hidden></p>
+          <div class="sg-result" id="sg-clothing-result" hidden>
+            <p class="sg-result__label">Рекомендуемый размер дээла</p>
+            <p class="sg-result__size" id="sg-clothing-size">—</p>
+            <p class="sg-result__text" id="sg-clothing-text"></p>
+            <p class="sg-result__note">Дээл носится свободно: если вы между размерами, выбирайте больший.</p>
+            <div class="svc-actions" style="justify-content:center">
+              <a class="button button--secondary" href="catalog.html?category=clothing">Смотреть одежду</a>
+              <a class="button button--ghost" href="product.html?id=8">Женский дээл</a>
+              <a class="button button--ghost" href="product.html?id=9">Мужской дээл</a>
+            </div>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Таблица размеров одежды" tabindex="0">
+            <table class="sg-table">
+              <caption>Соответствие размеров одежды (обхват груди)</caption>
+              <thead><tr><th scope="col">Размер</th><th scope="col">RU</th><th scope="col">Грудь, см</th><th scope="col">Талия, см</th><th scope="col">Бёдра, см</th></tr></thead>
+              <tbody>
+                <tr><td>XS</td><td>42</td><td>80–84</td><td>62–66</td><td>86–90</td></tr>
+                <tr><td>S</td><td>44–46</td><td>84–92</td><td>66–74</td><td>90–98</td></tr>
+                <tr><td>M</td><td>48</td><td>92–100</td><td>74–82</td><td>98–104</td></tr>
+                <tr><td>L</td><td>50–52</td><td>100–108</td><td>82–90</td><td>104–112</td></tr>
+                <tr><td>XL</td><td>54</td><td>108–116</td><td>90–98</td><td>112–120</td></tr>
+                <tr><td>XXL</td><td>56–58</td><td>116–124</td><td>98–106</td><td>120–128</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sg-panel" id="sg-panel-shoes" role="tabpanel" aria-labelledby="sg-tab-shoes" hidden>
+          <form class="svc-form-grid" id="sg-shoes-form" novalidate>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-foot">Длина стопы, см</label>
+              <input class="svc-input" id="sg-foot" name="foot" type="number" min="20" max="32" step="0.5" inputmode="decimal" placeholder="Например, 25,5">
+              <p class="svc-hint">Встаньте на лист бумаги, отметьте пятку и самый длинный палец.</p>
+            </div>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-fullness">Полнота стопы</label>
+              <select class="svc-select" id="sg-fullness" name="fullness">
+                <option value="narrow">Узкая</option>
+                <option value="normal" selected>Обычная</option>
+                <option value="wide">Широкая</option>
+              </select>
+            </div>
+            <div class="svc-actions svc-field--wide">
+              <button class="button button--primary" type="submit">Рассчитать размер</button>
+              <button class="button button--ghost" type="button" data-sg-reset>Сбросить</button>
+            </div>
+          </form>
+          <p class="svc-error" id="sg-shoes-error" hidden></p>
+          <div class="sg-result" id="sg-shoes-result" hidden>
+            <p class="sg-result__label">Рекомендуемый размер гутулов</p>
+            <p class="sg-result__size" id="sg-shoes-size">—</p>
+            <p class="sg-result__text" id="sg-shoes-text"></p>
+            <p class="sg-result__note">Гутулы шьются из натуральной кожи. Для широкой стопы берите на полразмера больше.</p>
+            <div class="svc-actions" style="justify-content:center">
+              <a class="button button--secondary" href="catalog.html?category=accessories">Смотреть обувь</a>
+              <a class="button button--ghost" href="product.html?id=4">Гутулы</a>
+            </div>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Таблица размеров обуви" tabindex="0">
+            <table class="sg-table">
+              <caption>Соответствие размеров обуви</caption>
+              <thead><tr><th scope="col">Длина стопы, см</th><th scope="col">RU</th><th scope="col">EU</th><th scope="col">US (жен.)</th><th scope="col">US (муж.)</th></tr></thead>
+              <tbody>
+                <tr><td>22,5–23,0</td><td>35</td><td>36</td><td>5,5</td><td>—</td></tr>
+                <tr><td>23,0–23,5</td><td>36</td><td>37</td><td>6</td><td>—</td></tr>
+                <tr><td>23,5–24,0</td><td>37</td><td>38</td><td>7</td><td>—</td></tr>
+                <tr><td>24,0–24,5</td><td>38</td><td>39</td><td>8</td><td>6</td></tr>
+                <tr><td>24,5–25,0</td><td>39</td><td>40</td><td>9</td><td>7</td></tr>
+                <tr><td>25,0–25,5</td><td>40</td><td>41</td><td>10</td><td>8</td></tr>
+                <tr><td>25,5–26,0</td><td>41</td><td>42</td><td>11</td><td>9</td></tr>
+                <tr><td>26,0–26,5</td><td>42</td><td>43</td><td>—</td><td>10</td></tr>
+                <tr><td>26,5–27,0</td><td>43</td><td>44</td><td>—</td><td>11</td></tr>
+                <tr><td>27,0–27,5</td><td>44</td><td>45</td><td>—</td><td>12</td></tr>
+                <tr><td>27,5–28,0</td><td>45</td><td>46</td><td>—</td><td>13</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sg-panel" id="sg-panel-hat" role="tabpanel" aria-labelledby="sg-tab-hat" hidden>
+          <form class="svc-form-grid" id="sg-hat-form" novalidate>
+            <div class="svc-field">
+              <label class="svc-label" for="sg-head">Обхват головы, см</label>
+              <input class="svc-input" id="sg-head" name="head" type="number" min="48" max="66" step="0.5" inputmode="decimal" placeholder="Например, 57">
+              <p class="svc-hint">Лента проходит над бровями и через затылок, не слишком туго.</p>
+            </div>
+            <div class="svc-actions svc-field--wide">
+              <button class="button button--primary" type="submit">Рассчитать размер</button>
+              <button class="button button--ghost" type="button" data-sg-reset>Сбросить</button>
+            </div>
+          </form>
+          <p class="svc-error" id="sg-hat-error" hidden></p>
+          <div class="sg-result" id="sg-hat-result" hidden>
+            <p class="sg-result__label">Рекомендуемый размер шапки-малгай</p>
+            <p class="sg-result__size" id="sg-hat-size">—</p>
+            <p class="sg-result__text" id="sg-hat-text"></p>
+            <p class="sg-result__note">Шапка должна сидеть плотно, но не сдавливать голову.</p>
+            <div class="svc-actions" style="justify-content:center">
+              <a class="button button--secondary" href="catalog.html?category=accessories">Смотреть головные уборы</a>
+              <a class="button button--ghost" href="product.html?id=10">Шапка-малгай</a>
+            </div>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Таблица размеров головных уборов" tabindex="0">
+            <table class="sg-table">
+              <caption>Соответствие размеров головных уборов</caption>
+              <thead><tr><th scope="col">Размер</th><th scope="col">Обхват головы, см</th><th scope="col">Международный</th></tr></thead>
+              <tbody>
+                <tr><td>54</td><td>53–54</td><td>XS/S</td></tr>
+                <tr><td>56</td><td>55–56</td><td>S/M</td></tr>
+                <tr><td>58</td><td>57–58</td><td>M/L</td></tr>
+                <tr><td>60</td><td>59–60</td><td>L/XL</td></tr>
+                <tr><td>62</td><td>61–62</td><td>XL/XXL</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="svc-note" id="sg-saved" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <div class="site-footer__grid">
+        <section class="footer-brand" aria-labelledby="footer-about">
+          <a class="footer-brand__logo" href="index.html" id="footer-about"><span class="site-header__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l4.5 4.5L12 11.5 7.5 7 12 2.5z"/><path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17l4.5-4.5z"/><path d="M2.5 12L7 7.5l4.5 4.5L7 16.5 2.5 12z"/><path d="M12.5 12L17 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg></span>Mongolz</a>
+          <p class="footer-brand__text">Дээлы, гутулы, украшения из серебра, музыкальные инструменты и сувениры ручной работы из Монголии. С вами с 2014 года.</p>
+          <p class="footer-badge"><span class="footer-badge__dot" aria-hidden="true"></span>Доставка в 5 стран</p>
+        </section>
+
+        <nav aria-labelledby="footer-nav">
+          <h2 class="site-footer__title" id="footer-nav">Навигация</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="services.html">Сервисы</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-buyers">
+          <h2 class="site-footer__title" id="footer-buyers">Покупателям</h2>
+          <ul class="site-footer__list">
+            <li><a href="favorites.html">Избранное</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+            <li><a href="contacts.html#faq">Вопросы и ответы</a></li>
+            <li><a href="contacts.html#route">Как нас найти</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Мы на связи</h2>
+          <ul class="footer-contact">
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Москва, ул. Новослободская, д. 18</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Ежедневно 9:00–21:00</span></li>
+            <li><span class="footer-contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:hello@mongolz.ru">hello@mongolz.ru</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__text">&copy; 2014–2026 Mongolz. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="button button--primary back-to-top" id="back-to-top" type="button" aria-label="Вверх, к началу страницы">Вверх</button>
+
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></svg>
+    <span>Чат</span>
+    <span class="chat-toggle__dot" aria-hidden="true"></span>
+  </button>
+
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title" id="chat-title">Онлайн-чат</h2>
+        <p class="chat__status">Автоответчик · на связи</p>
+      </div>
+      <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="chat__log" id="chat-log" role="log" aria-live="polite" aria-label="Переписка"></div>
+    <div class="chat__quick">
+      <button class="chat__chip" type="button" data-chat-quick="доставка">Доставка</button>
+      <button class="chat__chip" type="button" data-chat-quick="оплата">Оплата</button>
+      <button class="chat__chip" type="button" data-chat-quick="возврат">Возврат</button>
+      <button class="chat__chip" type="button" data-chat-quick="оператор">Связаться с человеком</button>
+    </div>
+    <form class="chat__form" id="chat-form" action="#" method="post">
+      <label class="visually-hidden" for="chat-input">Ваше сообщение</label>
+      <input class="chat__input" id="chat-input" name="message" type="text" placeholder="Напишите вопрос…" autocomplete="off">
+      <button class="button button--primary" type="submit">Отправить</button>
+    </form>
+  </section>
+</body>
+</html>

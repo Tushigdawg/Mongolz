@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f1f4d">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Лаборатория JavaScript — Mongolz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mongolz.css">
+  <script src="js/basics.js" defer></script>
+</head>
+<body>
+  <main id="main" class="section">
+    <p><a href="index.html">← На главную</a></p>
+    <h1 class="section__title">Лаборатория JavaScript</h1>
+    <p>Малые опыты перед работой с магазином. Для каждого: сначала запишите прогноз, затем сравните с выводом ниже и в Console (F12). Это отдельная страница, она не входит в основной сайт.</p>
+
+    <section aria-labelledby="lab1-title">
+      <h2 id="lab1-title">1. Подключение скрипта и Console</h2>
+      <p id="result">Ожидание</p>
+      <pre class="product-output" id="out-1"></pre>
+    </section>
+
+    <section aria-labelledby="lab2-title">
+      <h2 id="lab2-title">2. Переменная, тип и свойство</h2>
+      <pre class="product-output" id="out-2"></pre>
+    </section>
+
+    <section aria-labelledby="lab3-title">
+      <h2 id="lab3-title">3. Строка → число</h2>
+      <pre class="product-output" id="out-3"></pre>
+    </section>
+
+    <section aria-labelledby="lab4-title">
+      <h2 id="lab4-title">4. Выражение и ветвление</h2>
+      <pre class="product-output" id="out-4"></pre>
+    </section>
+
+    <section aria-labelledby="lab5-title">
+      <h2 id="lab5-title">5. Параметр, return и область видимости</h2>
+      <pre class="product-output" id="out-5"></pre>
+    </section>
+
+    <section aria-labelledby="lab6-title">
+      <h2 id="lab6-title">6. textContent и innerHTML</h2>
+      <p>Строка <code>&lt;img src=x onerror="…"&gt;</code> с обработчиком, который меняет заголовок вкладки. Нажмите обе кнопки и сравните.</p>
+      <p>
+        <button class="button button--secondary" type="button" id="xss-unsafe">Вывести через innerHTML (небезопасно)</button>
+        <button class="button button--primary" type="button" id="xss-safe">Вывести через textContent</button>
+      </p>
+      <div class="product-output" id="out-6" aria-live="polite">Здесь появится результат.</div>
+    </section>
+  </main>
+</body>
+</html>
